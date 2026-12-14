@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Тюлень-кликер</title>
+<style>
+:root{--bg:#090711;--panel:#151022;--panel2:#201832;--purple:#a56bff;--pink:#d18cff;--muted:#a99bbd;--white:#f6efff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#281746 0,#100b1b 48%,#07060c 100%);color:var(--white);font-family:Inter,system-ui,Segoe UI,sans-serif}header{text-align:center;padding:22px 14px 8px}h1{font-size:clamp(28px,5vw,42px);margin:0;letter-spacing:.5px}header p{color:var(--muted);margin:6px 0}.topbar{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px auto 0}.stat{min-width:125px;padding:10px 20px;border:1px solid #493365;background:#171023;border-radius:16px;text-align:center;box-shadow:0 0 22px #8b4dce18}.stat span{display:block;color:var(--muted);font-size:12px}.stat b{font-size:25px;color:#d6b5ff}.layout{width:min(920px,94%);margin:18px auto 35px;display:grid;grid-template-columns:1fr;gap:17px}.play{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #493365;border-radius:26px;background:linear-gradient(145deg,#1b1230,#100d1c 75%);box-shadow:0 18px 55px #0008,inset 0 0 60px #9c5bdb12;padding:22px}.mapname{font-size:18px;color:#d9c1ff;font-weight:800}.seal-area{width:100%;display:flex;align-items:center;justify-content:center;flex:1;min-height:260px;position:relative}.seal{border:0;background:radial-gradient(circle,#4b2c70 0,#2b1a43 48%,transparent 72%);width:min(300px,70vw);height:min(300px,70vw);border-radius:50%;font-size:clamp(145px,24vw,210px);cursor:pointer;filter:drop-shadow(0 16px 25px #0009);transition:transform .12s;user-select:none;touch-action:manipulation}.seal:active{transform:scale(.94)}.hint{color:var(--muted);font-size:13px;margin:2px 0 8px}.notice{min-height:22px;text-align:center;color:#d8baff;font-weight:700;margin:5px}.shop{padding:20px;border:1px solid #493365;background:#151022;border-radius:24px}.shop h2{margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:15px;border:1px solid #38274f;background:linear-gradient(145deg,#211832,#171122);border-radius:18px;display:flex;gap:10px;align-items:center;min-width:0}.emoji{font-size:35px}.cardinfo{flex:1;min-width:0}.cardinfo b{display:block}.cardinfo small{display:block;color:var(--muted);margin-top:3px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.btn{border:1px solid #8755bf;background:#7541a9;color:white;border-radius:10px;padding:8px 11px;font-weight:800;cursor:pointer}.btn.secondary{background:#211632;border-color:#59406f;color:#d8c4f2}.btn:disabled{opacity:.45;cursor:not-allowed}.equipped{color:#d7b4ff;font-size:12px;font-weight:800;margin-top:6px}.progress-wrap{width:min(440px,100%);margin:9px auto 0;color:#d9c5f4;font-size:13px}.progress{height:9px;border-radius:99px;background:#30243e;overflow:hidden;margin-top:7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8546d5,#e19bff);transition:width .2s}.burger{display:none;margin-top:12px;background:#30203d;border:1px solid #9a6ac1;border-radius:14px;padding:12px;text-align:center}.burger.show{display:block;animation:pop .5s}@keyframes pop{50%{transform:scale(1.07)}}.overlay{display:none;position:fixed;inset:0;background:#05030beF;z-index:5;place-items:center}.overlay.show{display:grid}.scene{position:relative;width:min(680px,94vw);height:360px;border:1px solid #8050b4;border-radius:22px;background:radial-gradient(circle at 50% 40%,#55327c,#171023 75%);overflow:hidden;text-align:center;padding-top:24px}.heli{position:absolute;left:-160px;top:125px;font-size:88px;animation:fly 2.4s ease-in forwards}.boom{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%) scale(0);font-size:110px;opacity:0}.explode .boom{animation:boom .8s 1.65s ease-out forwards}@keyframes fly{0%{left:-160px}65%{left:50%}100%{left:58%;transform:rotate(12deg)}}@keyframes boom{50%{transform:translate(-50%,-50%) scale(1.35);opacity:1}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}.close{position:absolute;bottom:18px;left:50%;transform:translateX(-50%)}footer{text-align:center;color:#766987;padding:0 12px 22px;font-size:12px}@media(max-width:650px){.cards{grid-template-columns:1fr}.play{min-height:390px}.card{padding:12px}}
+body{background-size:cover;background-position:center;background-attachment:fixed;transition:background .6s}.play{background-size:cover;background-position:center;transition:background .6s}
+.bov{display:none;position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 60%,#3a1f5e,#0b0714 80%);overflow:hidden}.bov.show{display:block}
+.drop{position:absolute;top:-120px;animation:dropfall linear forwards;user-select:none}
+@keyframes dropfall{to{transform:translateY(115vh) rotate(var(--r,200deg))}}
+.stage{position:absolute;left:50%;bottom:6vh;width:min(420px,90vw);height:min(520px,75vh);transform:translateX(-50%)}
+.bigburger{position:absolute;left:50%;bottom:0;font-size:min(300px,62vw);line-height:1;transform:translate(-50%,-130vh);animation:bigfall 1s 1.3s cubic-bezier(.5,0,.9,.6) forwards,bigsquash .5s 2.3s ease-out forwards,bigpop .45s 2.9s ease-in forwards;filter:drop-shadow(0 20px 30px #000a)}
+@keyframes bigfall{to{transform:translate(-50%,0)}}
+@keyframes bigsquash{0%{transform:translate(-50%,0) scale(1,1)}30%{transform:translate(-50%,0) scale(1.18,.8)}60%{transform:translate(-50%,0) scale(.94,1.07)}100%{transform:translate(-50%,0) scale(1,1)}}
+@keyframes bigpop{0%{transform:translate(-50%,0) scale(1);opacity:1}100%{transform:translate(-50%,0) scale(1.7);opacity:0}}
+.owlwrap{position:absolute;left:50%;bottom:6%;width:200px;height:240px;margin-left:-100px;opacity:0;animation:owlin .7s 2.9s ease-out forwards}
+@keyframes owlin{0%{opacity:0;transform:translateY(120px) scale(.2)}60%{opacity:1;transform:translateY(-90px) scale(1.15)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.owl{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:130px;line-height:1;filter:hue-rotate(250deg) saturate(2.4) brightness(.95) drop-shadow(0 0 14px #b66cff);animation:owljump .7s 3.6s ease-in-out infinite}
+@keyframes owljump{0%,100%{transform:translateY(0)}50%{transform:translateY(-38px)}}
+.rope{position:absolute;left:50%;top:15px;width:190px;height:190px;margin-left:-95px;border:6px solid #ffd54a;border-radius:50%;border-bottom-color:transparent;border-top-color:#ffd54a;box-shadow:0 0 10px #ffd54a88;animation:ropespin .7s 3.6s linear infinite;transform-origin:50% 55%}
+@keyframes ropespin{from{transform:rotateX(0)}to{transform:rotateX(360deg)}}
+.bubble{position:absolute;left:50%;top:-70px;transform:translateX(-50%) scale(0);white-space:nowrap;background:#fff;color:#4b1f86;font-weight:900;font-size:clamp(22px,5vw,32px);padding:12px 22px;border-radius:20px;box-shadow:0 8px 25px #0008;animation:bub .5s 3.8s cubic-bezier(.3,1.6,.5,1) forwards}
+.bubble:after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-12px;border:12px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bub{to{transform:translateX(-50%) scale(1)}}
+.bclose{position:absolute;top:18px;right:18px;opacity:0;animation:fadeb .4s 5s forwards}@keyframes fadeb{to{opacity:1}}
+</style></head><body>
+<header><h1>🦭 Тюлень-кликер</h1><p>Тапай, собирай тапсы и открывай новые миры</p><div class="topbar"><div class="stat"><span>ТВОИ ТАПЫ</span><b id="score">0</b></div><div class="stat"><span>ЗА КЛИК</span><b>+1</b></div></div><div id="saveStatus" style="color:#b99bd8;font-size:12px;margin-top:8px">✓ Автосохранение включено</div></header>
+<main class="layout"><section class="play" id="play"><div class="mapname" id="mapTitle">🌑 Базовая карта</div><div class="seal-area"><button class="seal" id="seal" aria-label="Тапнуть тюленя">🦭</button></div><div class="hint" id="hint">Нажимай на тюленя • задержка между тапами 0,5 сек.</div><p class="notice" id="notice">Тюлень готов к тапам!</p><div class="progress-wrap" id="progressWrap" style="display:none"><b>🍔 До бургера Максима: <span id="left">50</span> тапов</b><div class="progress"><div class="bar" id="bar"></div></div></div><div class="burger" id="burger">🍔 Поздравляем! Ты открыл бургер Максима!</div></section>
+<section class="shop"><h2>🛒 Магазин карт</h2><p class="sub">Купи карту, а потом экипируй её кнопкой «Экипировать».</p><div class="cards">
+<article class="card"><div class="emoji">🐧</div><div class="cardinfo"><b>Антарктида</b><small>Цена: 100 тапов</small><div class="actions"><button class="btn" id="buyAnt">Купить</button><button class="btn secondary" id="equipAnt" disabled>Экипировать</button></div><div class="equipped" id="antStatus"></div></div></article>
+<article class="card"><div class="emoji">🍟</div><div class="cardinfo"><b>Макдональс</b><small>Цена: 200 тапов</small><div class="actions"><button class="btn" id="buyMc">Купить</button><button class="btn secondary" id="equipMc" disabled>Экипировать</button></div><div class="equipped" id="mcStatus"></div></div></article>
+</div><p class="sub" style="margin-top:14px">На карте Макдональс сделай 50 тапов — получишь бургер Максима 🍔</p><p class="notice" id="shopNotice"></p></section></main>
+<footer>Игра автоматически сохраняет твой прогресс в браузере.</footer>
+<div class="overlay" id="overlay"><div class="scene" id="scene"><h2>🚁 Открытие карты «Макдональс»!</h2><p>Вертолёт уже летит...</p><div class="heli">🚁</div><div class="boom">💥</div><button class="btn close" id="close">Продолжить</button></div></div>
+<div class="bov" id="bov"><div id="rain"></div><div class="stage" id="stage"><div class="bigburger">🍔</div><div class="owlwrap"><div class="bubble">Скачай МАХ!</div><div class="rope"></div><div class="owl">🦉</div></div></div><button class="btn bclose" id="bclose">Круто!</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const SAVE_KEY='sealClickerSave';
+let data={score:0,owned:[],map:'home',mcTaps:0,burger:false};
+try{
+  const saved=localStorage.getItem(SAVE_KEY);
+  if(saved){
+    const parsed=JSON.parse(saved);
+    data={...data,...parsed};
+    if(!Array.isArray(data.owned)) data.owned=[];
+    if(!Number.isFinite(data.score)||data.score<0) data.score=0;
+    if(!Number.isFinite(data.mcTaps)||data.mcTaps<0) data.mcTaps=0;
+    if(!['home','ant','mc'].includes(data.map)) data.map='home';
+  }
+}catch(e){console.warn('Не удалось прочитать сохранение',e)}
+
+const svg=x=>'url("data:image/svg+xml;utf8,'+encodeURIComponent(x)+'")';
+const ANT_SVG=svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061a3a"/><stop offset=".6" stop-color="#2b6aa8"/><stop offset="1" stop-color="#bfe6ff"/></linearGradient><filter id="b"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="800" height="500" fill="url(#s)"/><g filter="url(#b)" opacity=".75"><ellipse cx="250" cy="110" rx="190" ry="40" fill="#46ffb0"/><ellipse cx="520" cy="90" rx="200" ry="35" fill="#8b5cff"/><ellipse cx="660" cy="140" rx="130" ry="28" fill="#3cf0e0"/></g><g fill="#fff"><circle cx="70" cy="40" r="2"/><circle cx="180" cy="70" r="1.5"/><circle cx="330" cy="30" r="2"/><circle cx="450" cy="60" r="1.5"/><circle cx="600" cy="25" r="2"/><circle cx="740" cy="60" r="1.5"/></g><polygon points="0,330 130,190 230,290 340,160 470,300 590,200 700,290 800,230 800,500 0,500" fill="#e8f6ff"/><polygon points="130,190 170,235 150,245 120,215 100,235" fill="#fff"/><polygon points="340,160 385,215 355,225 330,195 300,225" fill="#fff"/><polygon points="0,380 800,360 800,500 0,500" fill="#f4fbff"/><polygon points="0,430 800,415 800,500 0,500" fill="#cfeaff"/><g><ellipse cx="170" cy="420" rx="22" ry="34" fill="#15151f"/><ellipse cx="170" cy="428" rx="13" ry="24" fill="#fff"/><polygon points="170,404 160,410 180,410" fill="#ffa21a"/><ellipse cx="620" cy="440" rx="26" ry="40" fill="#15151f"/><ellipse cx="620" cy="449" rx="15" ry="28" fill="#fff"/><polygon points="620,420 609,427 631,427" fill="#ffa21a"/><ellipse cx="710" cy="415" rx="18" ry="28" fill="#15151f"/><ellipse cx="710" cy="421" rx="10" ry="20" fill="#fff"/></g></svg>`);
+const MC_SVG=svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2231a"/><stop offset="1" stop-color="#8d0f0b"/></linearGradient></defs><rect width="800" height="500" fill="url(#r)"/><g opacity=".12" fill="#ffc72c"><rect x="0" y="0" width="40" height="500"/><rect x="120" y="0" width="40" height="500"/><rect x="240" y="0" width="40" height="500"/><rect x="360" y="0" width="40" height="500"/><rect x="480" y="0" width="40" height="500"/><rect x="600" y="0" width="40" height="500"/><rect x="720" y="0" width="40" height="500"/></g><path d="M230 400V210Q230 90 320 90Q400 90 400 210V400M400 210Q400 90 480 90Q570 90 570 210V400" fill="none" stroke="#ffc72c" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(60,380)"><rect x="0" y="0" width="70" height="90" rx="8" fill="#ffc72c"/><g fill="#ffd95e"><rect x="8" y="-50" width="10" height="60"/><rect x="24" y="-65" width="10" height="75"/><rect x="40" y="-55" width="10" height="65"/><rect x="54" y="-45" width="10" height="55"/></g></g><g transform="translate(650,400)"><ellipse cx="0" cy="-30" rx="55" ry="30" fill="#c97b2b"/><rect x="-55" y="-25" width="110" height="10" fill="#4aa832"/><rect x="-55" y="-15" width="110" height="14" fill="#5a2a14"/><ellipse cx="0" cy="8" rx="55" ry="14" fill="#d98e3a"/></g></svg>`);
+const BG={
+  home:{body:'radial-gradient(ellipse at 50% 35%,#281746 0,#100b1b 48%,#07060c 100%)',play:'linear-gradient(145deg,#1b1230,#100d1c 75%)'},
+  ant:{body:'linear-gradient(rgba(5,3,12,.55),rgba(5,3,12,.55)),'+ANT_SVG,play:ANT_SVG},
+  mc:{body:'linear-gradient(rgba(5,3,12,.55),rgba(5,3,12,.55)),'+MC_SVG,play:MC_SVG}
+};
+function applyBg(){const b=BG[data.map]||BG.home;document.body.style.background=b.body;document.body.style.backgroundSize='cover';document.body.style.backgroundPosition='center';document.body.style.backgroundAttachment='fixed';$('play').style.background=b.play;$('play').style.backgroundSize='cover';$('play').style.backgroundPosition='center'}
+
+function playBurger(){
+  const ov=$('bov'),rain=$('rain'),st=$('stage');
+  rain.innerHTML='';
+  for(let i=0;i<36;i++){
+    const d=document.createElement('div');d.className='drop';d.textContent='🍔';
+    d.style.left=(Math.random()*96)+'%';
+    d.style.fontSize=(28+Math.random()*50)+'px';
+    d.style.animationDuration=(1.8+Math.random()*1.6)+'s';
+    d.style.animationDelay=(Math.random()*2.8)+'s';
+    d.style.setProperty('--r',(Math.random()*500-250)+'deg');
+    rain.appendChild(d);
+  }
+  const clone=st.cloneNode(true);st.replaceWith(clone);
+  clone.id='stage';
+  ov.classList.add('show');
+}
+$('bclose').onclick=()=>$('bov').classList.remove('show');
+let lastTap=0;
+function save(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+    $('saveStatus').textContent='✓ Прогресс сохранён';
+  }catch(e){
+    $('saveStatus').textContent='⚠ Браузер не разрешил сохранить прогресс';
+    console.warn('Не удалось сохранить прогресс',e);
+  }
+}
+function render(){$('score').textContent=data.score;$('mapTitle').textContent=data.map==='mc'?'🍔 Карта: Макдональс':data.map==='ant'?'🐧 Карта: Антарктида':'🌑 Базовая карта';$('buyAnt').disabled=data.owned.includes('ant');$('buyAnt').textContent=data.owned.includes('ant')?'Куплено':'Купить';$('buyMc').disabled=data.owned.includes('mc');$('buyMc').textContent=data.owned.includes('mc')?'Куплено':'Купить';$('equipAnt').disabled=!data.owned.includes('ant');$('equipMc').disabled=!data.owned.includes('mc');$('antStatus').textContent=data.map==='ant'?'✓ Экипировано':'';$('mcStatus').textContent=data.map==='mc'?'✓ Экипировано':'';$('progressWrap').style.display=data.map==='mc'?'block':'none';$('left').textContent=Math.max(0,50-data.mcTaps);$('bar').style.width=Math.min(100,data.mcTaps/50*100)+'%';$('burger').classList.toggle('show',data.burger);applyBg()}
+function tap(){const now=Date.now();if(now-lastTap<500)return;lastTap=now;data.score++;if(data.map==='mc'&&!data.burger){data.mcTaps++;if(data.mcTaps>=50){data.burger=true;$('notice').textContent='Бургер Максима разблокирован! 🍔';playBurger()}}$('seal').animate([{transform:'scale(1)'},{transform:'scale(.91) rotate(-5deg)'},{transform:'scale(1)'}],180);if(!data.burger)$('notice').textContent=data.map==='mc'?`Макдональс: ${data.mcTaps}/50 тапов`:'+1 тап! Отлично!';save();render()}
+$('seal').addEventListener('click',tap);
+window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+window.addEventListener('beforeunload',save);
+function buy(id,cost){if(data.owned.includes(id))return;if(data.score<cost){$('shopNotice').textContent=`Не хватает тапов: нужно ${cost}.`;return}data.owned.push(id);$('shopNotice').textContent='Карта куплена! Тапы сохранились. Теперь карту можно экипировать.';save();render();if(id==='mc'){$('overlay').classList.add('show');$('scene').classList.remove('explode');void $('scene').offsetWidth;$('scene').classList.add('explode')}}
+$('buyAnt').onclick=()=>buy('ant',100);$('buyMc').onclick=()=>buy('mc',200);
+function equip(id){if(!data.owned.includes(id))return;data.map=id;$('notice').textContent=id==='mc'?'Карта Макдональс экипирована! Сделай 50 тапов.':'Карта Антарктида экипирована!';save();render()}
+$('equipAnt').onclick=()=>equip('ant');$('equipMc').onclick=()=>equip('mc');$('close').onclick=()=>{$('overlay').classList.remove('show');$('notice').textContent='Экипируй карту Макдональс и сделай 50 тапов!';};render();save();
+</script></body></html>
